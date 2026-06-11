@@ -48,7 +48,6 @@ export const BankImport: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 
   const handleImport = async () => {
     for (const item of parsed) {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { categoryName: _, ...rest } = item;
       await addExpense(rest);
     }

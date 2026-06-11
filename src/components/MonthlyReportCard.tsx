@@ -13,9 +13,9 @@ export const MonthlyReportCard: React.FC = () => {
 
   const percentage = (totalSpent / totalBudget) * 100;
   
-  let grade = 'F';
-  let message = 'Uh oh! 🔥';
-  let color = 'text-red-500';
+  let grade: string;
+  let message: string;
+  let color: string;
   
   if (percentage <= 70) { grade = 'A+'; message = 'Crushing it! 🚀'; color = 'text-emerald-500'; }
   else if (percentage <= 80) { grade = 'A'; message = 'Excellent! 🌟'; color = 'text-emerald-400'; }
