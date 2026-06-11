@@ -1,103 +1,69 @@
-# ExpTracker 🚀
+# Expenso
 
-ExpTracker is a premium, local-first web application designed for delightful and private financial management. Built with a modern tech stack focusing on performance, aesthetics (Glassmorphism), and user privacy.
+Expenso is a local-first expense tracker for private, polished financial
+management. It keeps transaction data on the user's device with browser SQLite,
+then presents spending, budgets, goals, and recurring costs in a calm SaaS-style
+interface.
 
 ![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
-![Tech Stack](https://img.shields.io/badge/stack-React%20%7C%20Vite%20%7C%20SQLite-purple.svg)
+![Tech Stack](https://img.shields.io/badge/stack-React%20%7C%20Vite%20%7C%20SQLite-slate.svg)
 
----
+## Features
 
-## ✨ Key Features
+- Local SQLite database in the browser through `sql.js`.
+- IndexedDB persistence through `localforage`.
+- Expense and income transaction tracking.
+- Budget monitoring, category charts, trend charts, and heatmaps.
+- CSV/JSON export plus CSV and bank-text import flows.
+- Savings goals, subscriptions, bill splitting, and global search.
+- Light and dark themes with stable, minimal transitions.
 
-### 📊 Powerful Analytics
-- **Spending Heatmap**: GitHub-style 12-week visual tracking of your daily spending.
-- **Interactive Charts**: Category distribution (Donut) and daily trends (Line) powered by Recharts.
-- **Smart Insights**: Automated data analysis telling you where your money goes and if you're on track.
+## Tech Stack
 
-### 🛡️ Privacy & Reliability
-- **Local-First**: Your data never leaves your device. Everything is stored in a local SQLite database (via `sql.js`).
-- **Offline Ready**: Full functionality without an internet connection using IndexedDB persistence.
-- **Data Portability**: Export your entire history to CSV or JSON, or import from existing spreadsheets.
+- React 19 + TypeScript
+- Vite 8
+- Tailwind CSS v4
+- SQLite WASM + Drizzle ORM
+- Recharts
+- Framer Motion for restrained transitions
+- GitLab CI/CD and GitLab Pages deployment
 
-### 🎨 Delightful UX
-- **Glassmorphism UI**: High-end aesthetic with `backdrop-filter` effects and smooth animations.
-- **Gamified Savings**: Maintain "Spending Streaks" 🔥 and earn an A+ on your Monthly Report Card.
-- **Premium Interactivity**: Animated money counters, sound effects, and confetti celebrations.
-- **Global Search**: Command palette (`Ctrl+K`) for instant access to every transaction.
+## Getting Started
 
----
-
-## 🛠️ Tech Stack
-
-- **Frontend**: [React 18](https://reactjs.org/) + [TypeScript](https://www.typescriptlang.org/)
-- **Build Tool**: [Vite](https://vitejs.dev/)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **Database**: [SQLite (WASM)](https://sql.js.org/) + [Drizzle ORM](https://orm.drizzle.team/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/) + [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti)
-- **State/Persistence**: [localforage](https://localforage.github.io/localForage/) + [React Context](https://reactjs.org/docs/context.html)
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- [Node.js](https://nodejs.org/) (LTS version recommended)
-- [npm](https://www.npmjs.com/)
-
-### Installation
-1. Clone the repository (or copy the folder):
-   ```bash
-   git clone <your-repo-url>
-   cd expense-tracker
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Build for production:
-   ```bash
-   npm run build
-   ```
-
----
-
-## 📂 Project Structure
-
-```text
-expense-tracker/
-├── src/
-│   ├── components/      # Glassmorphism UI components & charts
-│   ├── db/              # Drizzle schema and SQLite client setup
-│   ├── hooks/           # Custom logic (useExpenses, useStreaks, useShortcuts)
-│   ├── lib/             # Utilities (Currency, Import/Export, Confetti)
-│   ├── store/           # Global Theme & Database context
-│   └── App.tsx          # Main routing and navigation
-├── public/              # Static assets and WASM binary
-├── specs/               # Spec-Driven Development documentation
-└── .specify/            # AI Agent orchestration memory (SDD)
+```bash
+npm install
+npm run dev
 ```
 
----
+Build and verify:
 
-## ⌨️ Keyboard Shortcuts
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
 
-- `1` / `2` / `3` / `4` — Navigate between pages
-- `N` or `+` — Open "Add Transaction" modal
-- `Ctrl + K` — Open Global Search
-- `Esc` — Close any open modal
+## Project Structure
 
----
+```text
+src/
+├── components/      # UI components, charts, forms, settings
+├── db/              # SQLite schema and client setup
+├── hooks/           # Database, expenses, budgets, shortcuts
+├── lib/             # Currency, import/export, animations, sounds
+├── pages/           # Goals, subscriptions, timeline, login
+├── store/           # Theme context
+└── App.tsx          # Main shell and page routing
+```
 
-## 📜 License
-Distributed under the MIT License. See `LICENSE` for more information.
+## Keyboard Shortcuts
 
----
-*Created with ❤️ by Gemini CLI using Spec-Driven Development (SDD).*
+- `1` / `2` / `3` / `4`: Navigate primary pages
+- `N` or `+`: Open the transaction drawer
+- `Ctrl + K`: Open global search
+- `Esc`: Close open overlays
+
+## License
+
+MIT

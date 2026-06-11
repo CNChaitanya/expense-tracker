@@ -1,4 +1,4 @@
-# UI Contracts: ExpTracker Baseline
+# UI Contracts: Expenso Baseline
 
 As a local-first web application, the primary "contracts" are the component props and the shared state hooks.
 

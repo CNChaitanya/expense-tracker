@@ -1,4 +1,4 @@
-# Research: ExpTracker Baseline
+# Research: Expenso Baseline
 
 ## Decision: Core Frameworks & Dependencies
 - **Frontend**: React 18+ with Vite as the build tool for fast HMR and optimized production builds.

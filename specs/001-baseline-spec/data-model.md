@@ -1,4 +1,4 @@
-# Data Model: ExpTracker Baseline
+# Data Model: Expenso Baseline
 
 ## Database Schema (SQLite)
 

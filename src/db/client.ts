@@ -10,7 +10,8 @@ import localforage from 'localforage';
 import { v4 as uuidv4 } from 'uuid';
 import sqlWasm from 'sql.js/dist/sql-wasm.wasm?url';
 
-const DB_STORAGE_KEY = 'exptracker_db';
+const DB_STORAGE_KEY = 'expenso_db';
+const LEGACY_DB_STORAGE_KEY = 'exptracker_db';
 
 let database: Database | null = null;
 let drizzleDb: SQLJsDatabase<typeof schema> | null = null;
@@ -22,7 +23,9 @@ export const initDb = async (): Promise<SQLJsDatabase<typeof schema>> => {
     locateFile: () => sqlWasm,
   });
 
-  const savedDb: Uint8Array | null = await localforage.getItem(DB_STORAGE_KEY);
+  const savedDb: Uint8Array | null =
+    (await localforage.getItem(DB_STORAGE_KEY)) ??
+    (await localforage.getItem(LEGACY_DB_STORAGE_KEY));
   
   database = savedDb ? new SQL.Database(savedDb) : new SQL.Database();
   drizzleDb = drizzle(database!, { schema });
@@ -116,6 +119,7 @@ export const saveDb = async () => {
   if (database) {
     const data = database!.export();
     await localforage.setItem(DB_STORAGE_KEY, data);
+    await localforage.removeItem(LEGACY_DB_STORAGE_KEY);
   }
 };
 

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Wallet, Mail, Lock, Phone, ArrowRight, Loader2, Eye, EyeOff } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { AuroraBackground } from '../components/visual/AuroraBackground';
 import { playSound } from '../lib/sounds';
 
 export const Login: React.FC = () => {
@@ -56,25 +55,22 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-6 relative overflow-hidden bg-[#030712]">
-      <AuroraBackground />
-      
+    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[var(--bg-color)] p-6">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,var(--brand-glow),transparent_34rem)]" />
+
       <motion.div 
-        initial={{ opacity: 0, y: 40, scale: 0.9 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        className="glass w-full max-w-md p-10 space-y-10 relative z-10 shadow-[0_0_100px_rgba(0,0,0,0.5)] border border-white/10"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.22, ease: 'easeOut' }}
+        className="surface-card relative z-10 w-full max-w-md space-y-9 rounded-[28px] p-8 sm:p-10"
       >
         <div className="text-center space-y-4">
-           <motion.div 
-             animate={{ rotate: [0, 10, -10, 0] }}
-             transition={{ duration: 5, repeat: Infinity }}
-             className="w-20 h-20 bg-gradient-to-br from-primary-start to-primary-end rounded-[24px] flex items-center justify-center text-white mx-auto shadow-2xl shadow-primary-start/40"
-           >
-              <Wallet size={40} strokeWidth={2.5} />
-           </motion.div>
+           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-[var(--brand-muted)] text-[var(--brand)]">
+              <Wallet size={32} strokeWidth={2.3} />
+           </div>
            <div>
-              <h1 className="text-4xl font-black tracking-tight text-gradient">ExpTracker</h1>
-              <p className="text-gray-500 font-bold uppercase tracking-[0.2em] text-[10px] mt-2">Your money, beautifully tracked</p>
+              <h1 className="text-4xl font-semibold tracking-tight">Expenso</h1>
+              <p className="mt-2 text-sm text-[var(--text-secondary)]">A private, polished way to understand your money.</p>
            </div>
         </div>
 
@@ -90,7 +86,7 @@ export const Login: React.FC = () => {
               <button 
                 onClick={handleGoogleLogin}
                 disabled={loading}
-                className="w-full py-4 bg-white text-black font-black rounded-2xl flex items-center justify-center gap-3 hover:bg-gray-100 transition-all shadow-xl shadow-white/5 active:scale-95 disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-3 rounded-2xl bg-[var(--text-primary)] py-4 font-semibold text-[var(--bg-color)] transition-transform active:scale-[0.99] disabled:opacity-50"
               >
                 {loading ? <Loader2 className="animate-spin" /> : (
                   <>
@@ -107,16 +103,16 @@ export const Login: React.FC = () => {
 
               <div className="flex items-center gap-4 py-2">
                  <div className="h-px flex-1 bg-white/10" />
-                 <span className="text-[10px] font-black text-gray-600 uppercase tracking-widest">or use</span>
+                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">or use</span>
                  <div className="h-px flex-1 bg-white/10" />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                 <button onClick={() => setStep('email')} className="p-4 bg-white/5 border border-white/5 rounded-2xl flex flex-col items-center gap-2 hover:bg-white/10 transition-all">
+                 <button onClick={() => setStep('email')} className="flex flex-col items-center gap-2 rounded-2xl border border-[var(--border-color)] bg-[var(--surface-soft)] p-4 transition-colors hover:border-[var(--border-strong)]">
                     <Mail className="text-primary-start" />
                     <span className="text-xs font-bold">Email</span>
                  </button>
-                 <button onClick={() => setStep('phone')} className="p-4 bg-white/5 border border-white/5 rounded-2xl flex flex-col items-center gap-2 hover:bg-white/10 transition-all">
+                 <button onClick={() => setStep('phone')} className="flex flex-col items-center gap-2 rounded-2xl border border-[var(--border-color)] bg-[var(--surface-soft)] p-4 transition-colors hover:border-[var(--border-strong)]">
                     <Phone className="text-emerald-500" />
                     <span className="text-xs font-bold">Phone</span>
                  </button>
@@ -135,13 +131,13 @@ export const Login: React.FC = () => {
             >
               <div className="space-y-4">
                  <div className="space-y-2">
-                    <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1">Email Address</label>
+                    <label className="ml-1 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">Email Address</label>
                     <div className="relative">
                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600" size={18} />
                        <input 
                          type="email" 
                          required 
-                         className="w-full bg-white/5 border border-white/10 rounded-2xl pl-12 pr-4 py-4 font-bold outline-none focus:border-primary-start transition-all"
+                         className="input-field w-full rounded-2xl py-4 pl-12 pr-4 font-medium focus:focus-ring"
                          placeholder="name@example.com"
                          value={email}
                          onChange={e => setEmail(e.target.value)}
@@ -149,13 +145,13 @@ export const Login: React.FC = () => {
                     </div>
                  </div>
                  <div className="space-y-2">
-                    <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1">Password</label>
+                    <label className="ml-1 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">Password</label>
                     <div className="relative">
                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600" size={18} />
                        <input 
                          type={showPassword ? "text" : "password"} 
                          required 
-                         className="w-full bg-white/5 border border-white/10 rounded-2xl pl-12 pr-12 py-4 font-bold outline-none focus:border-primary-start transition-all"
+                         className="input-field w-full rounded-2xl py-4 pl-12 pr-12 font-medium focus:focus-ring"
                          placeholder="••••••••"
                          value={password}
                          onChange={e => setPassword(e.target.value)}
@@ -174,12 +170,12 @@ export const Login: React.FC = () => {
               <button 
                 type="submit" 
                 disabled={loading}
-                className="w-full py-5 bg-gradient-to-r from-primary-start to-primary-end text-white font-black rounded-2xl shadow-xl shadow-primary-start/20 flex items-center justify-center gap-2"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--brand)] py-4 font-semibold text-white transition-colors hover:bg-[var(--brand-strong)]"
               >
                 {loading ? <Loader2 className="animate-spin" /> : <>Sign In <ArrowRight size={18} /></>}
               </button>
 
-              <button type="button" onClick={() => setStep('options')} className="w-full text-center text-xs font-bold text-gray-500 hover:text-white transition-colors">Back to options</button>
+              <button type="button" onClick={() => setStep('options')} className="w-full text-center text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">Back to options</button>
             </motion.form>
           )}
 
@@ -193,14 +189,14 @@ export const Login: React.FC = () => {
               className="space-y-6"
             >
               <div className="space-y-2">
-                <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1">Phone Number</label>
+                <label className="ml-1 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">Phone Number</label>
                 <div className="relative">
                    <span className="absolute left-4 top-1/2 -translate-y-1/2 font-black text-gray-500">+91</span>
                    <input 
                      type="tel" 
                      required 
                      pattern="[0-9]{10}"
-                     className="w-full bg-white/5 border border-white/10 rounded-2xl pl-14 pr-4 py-4 font-bold text-lg outline-none focus:border-emerald-500 transition-all tabular-nums"
+                     className="input-field metric-number w-full rounded-2xl py-4 pl-14 pr-4 text-lg font-medium focus:focus-ring"
                      placeholder="9876543210"
                      value={phone}
                      onChange={e => setPhone(e.target.value)}
@@ -210,12 +206,12 @@ export const Login: React.FC = () => {
 
               <button 
                 type="submit" 
-                className="w-full py-5 bg-emerald-500 text-white font-black rounded-2xl shadow-xl shadow-emerald-500/20 flex items-center justify-center gap-2"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--brand)] py-4 font-semibold text-white transition-colors hover:bg-[var(--brand-strong)]"
               >
                 Send OTP <ArrowRight size={18} />
               </button>
 
-              <button type="button" onClick={() => setStep('options')} className="w-full text-center text-xs font-bold text-gray-500 hover:text-white transition-colors">Back to options</button>
+              <button type="button" onClick={() => setStep('options')} className="w-full text-center text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">Back to options</button>
             </motion.form>
           )}
 
@@ -229,7 +225,7 @@ export const Login: React.FC = () => {
             >
               <div className="text-center">
                  <p className="text-sm text-gray-400">Enter the 6-digit code sent to</p>
-                 <p className="font-black text-white">+91 {phone}</p>
+                 <p className="font-semibold text-[var(--text-primary)]">+91 {phone}</p>
               </div>
 
               <div className="flex justify-between gap-2">
@@ -239,7 +235,7 @@ export const Login: React.FC = () => {
                       id={`otp-${i}`}
                       type="text"
                       maxLength={1}
-                      className="w-12 h-16 bg-white/5 border border-white/10 rounded-xl text-center text-2xl font-black outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all tabular-nums"
+                      className="input-field metric-number h-16 w-12 rounded-xl text-center text-2xl font-semibold focus:focus-ring"
                       value={digit}
                       onChange={e => handleOtpChange(i, e.target.value)}
                     />
@@ -247,17 +243,17 @@ export const Login: React.FC = () => {
               </div>
 
               <div className="text-center space-y-4">
-                 <button className="text-xs font-bold text-primary-start hover:underline">Resend code in 0:59</button>
-                 <button onClick={() => setStep('phone')} className="block w-full text-center text-xs font-bold text-gray-500 hover:text-white transition-colors">Change phone number</button>
+                 <button className="text-xs font-semibold text-primary-start hover:underline">Resend code in 0:59</button>
+                 <button onClick={() => setStep('phone')} className="block w-full text-center text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">Change phone number</button>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
 
         <div className="text-center">
-           <p className="text-[10px] text-gray-600 font-bold uppercase tracking-widest leading-relaxed">
+           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
               By continuing, you agree to our <br />
-              <span className="text-gray-500 hover:text-white cursor-pointer transition-colors underline">Terms of Service</span> and <span className="text-gray-500 hover:text-white cursor-pointer transition-colors underline">Privacy Policy</span>
+              <span className="cursor-pointer underline transition-colors hover:text-[var(--text-primary)]">Terms of Service</span> and <span className="cursor-pointer underline transition-colors hover:text-[var(--text-primary)]">Privacy Policy</span>
            </p>
         </div>
       </motion.div>

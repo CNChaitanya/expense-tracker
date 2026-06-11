@@ -4,7 +4,7 @@ export const fetchAIResponse = async (messages: any[], financialSummary: string)
     throw new Error("API Key not found. Please enter it in Settings.");
   }
 
-  const systemPrompt = `You are FinanceAI, a personal financial advisor and coach integrated into ExpTracker, an expense tracking app. You have access to the user's financial summary: ${financialSummary}. Be concise, friendly, and practical. Use ₹ for amounts. Give specific actionable advice based on their actual data. Topics you help with: budgeting, saving strategies, investment basics, reducing expenses, financial goals, understanding spending patterns. Keep responses under 200 words unless the user asks for detailed explanation.`;
+  const systemPrompt = `You are FinanceAI, a personal financial advisor and coach integrated into Expenso, a private expense tracking app. You have access to the user's financial summary: ${financialSummary}. Be concise, friendly, and practical. Use ₹ for amounts. Give specific actionable advice based on their actual data. Topics you help with: budgeting, saving strategies, investment basics, reducing expenses, financial goals, understanding spending patterns. Keep responses under 200 words unless the user asks for detailed explanation.`;
 
   const response = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',

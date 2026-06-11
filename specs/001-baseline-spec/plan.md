@@ -1,4 +1,4 @@
-# Implementation Plan: ExpTracker Baseline
+# Implementation Plan: Expenso Baseline
 
 **Branch**: `master` | **Date**: 2026-05-31 | **Spec**: [specs/001-baseline-spec/spec.md]
 

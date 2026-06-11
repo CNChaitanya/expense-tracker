@@ -1,4 +1,4 @@
-# Tasks: ExpTracker Baseline
+# Tasks: Expenso Baseline
 
 **Input**: Design documents from `/specs/001-baseline-spec/`
 

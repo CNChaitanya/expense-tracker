@@ -1,4 +1,4 @@
-# Quickstart: ExpTracker Baseline
+# Quickstart: Expenso Baseline
 
 ## Development Setup
 

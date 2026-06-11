@@ -1,117 +1,172 @@
-import React, { useState, useEffect } from 'react';
-import { useExpenses, useTemplates } from '../hooks/useExpenses';
-import { X, Sparkles, Tag, Plus, Check } from 'lucide-react';
-import { ReceiptUploader } from './ReceiptUploader';
-import { playSound } from '../lib/sounds';
-import { triggerConfetti } from '../lib/confetti';
-import { useNotifications } from '../hooks/useNotification';
+import React, { useEffect, useState } from 'react';
+import {
+  Banknote,
+  Bus,
+  Check,
+  CircleDollarSign,
+  CreditCard,
+  Film,
+  GraduationCap,
+  HeartPulse,
+  Home,
+  Landmark,
+  ReceiptText,
+  ShoppingBag,
+  Smartphone,
+  Tag,
+  TrendingUp,
+  Utensils,
+  WalletCards,
+  X,
+} from 'lucide-react';
 import { motion } from 'framer-motion';
-import { modalVariants } from '../lib/animations';
+import { useExpenses, useTemplates } from '../hooks/useExpenses';
+import { playSound } from '../lib/sounds';
+import { useNotifications } from '../hooks/useNotification';
+import { ReceiptUploader } from './ReceiptUploader';
 
 interface ExpenseFormProps {
   onClose: () => void;
   editExpenseId?: string | null;
 }
 
-const MOODS = [
-  { id: 'happy', emoji: '😊', label: 'Happy' },
-  { id: 'neutral', emoji: '😐', label: 'Neutral' },
-  { id: 'regret', emoji: '😔', label: 'Regret' },
-  { id: 'excited', emoji: '🤩', label: 'Excited' },
-  { id: 'stressed', emoji: '😤', label: 'Stressed' },
-] as const;
+type PaymentMethod = 'cash' | 'card' | 'upi' | 'bank';
+type TransactionType = 'expense' | 'income';
 
-const CATEGORIES = [
-  { id: 'food', name: 'Food', emoji: '🍔' },
-  { id: 'transport', name: 'Transport', emoji: '🚗' },
-  { id: 'shopping', name: 'Shopping', emoji: '🛍' },
-  { id: 'housing', name: 'Housing', emoji: '🏠' },
-  { id: 'health', name: 'Health', emoji: '💊' },
-  { id: 'entertainment', name: 'Entertainment', emoji: '🎬' },
-  { id: 'education', name: 'Education', emoji: '📚' },
-  { id: 'other', name: 'Other', emoji: '✨' },
+const PAYMENT_METHODS: {
+  id: PaymentMethod;
+  label: string;
+  icon: React.ReactNode;
+}[] = [
+  { id: 'cash', label: 'Cash', icon: <Banknote size={18} /> },
+  { id: 'card', label: 'Card', icon: <CreditCard size={18} /> },
+  { id: 'upi', label: 'UPI', icon: <Smartphone size={18} /> },
+  { id: 'bank', label: 'Bank', icon: <Landmark size={18} /> },
 ];
+
+const CATEGORY_ICONS: Record<string, React.ReactNode> = {
+  Food: <Utensils size={20} />,
+  Transport: <Bus size={20} />,
+  Shopping: <ShoppingBag size={20} />,
+  Housing: <Home size={20} />,
+  Entertainment: <Film size={20} />,
+  Investment: <TrendingUp size={20} />,
+  Health: <HeartPulse size={20} />,
+  Education: <GraduationCap size={20} />,
+  Other: <CircleDollarSign size={20} />,
+};
+
+function normalizePaymentMethod(value: unknown): PaymentMethod {
+  return PAYMENT_METHODS.some((method) => method.id === value)
+    ? (value as PaymentMethod)
+    : 'cash';
+}
+
+function normalizeTransactionType(value: unknown): TransactionType {
+  return value === 'income' ? 'income' : 'expense';
+}
+
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(() => window.matchMedia('(min-width: 768px)').matches);
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 768px)');
+    const handleChange = () => setIsDesktop(media.matches);
+
+    handleChange();
+    media.addEventListener('change', handleChange);
+    return () => media.removeEventListener('change', handleChange);
+  }, []);
+
+  return isDesktop;
+}
 
 export const ExpenseForm: React.FC<ExpenseFormProps> = ({ onClose, editExpenseId }) => {
   const { categories: dbCategories, addExpense, updateExpense, expenses } = useExpenses();
   const { templates, addTemplate } = useTemplates();
   const { addToast } = useNotifications();
+  const isDesktop = useIsDesktop();
   const [isTemplateSaving, setIsTemplateSaving] = useState(false);
-  
+
   const [formData, setFormData] = useState({
     amount: '',
     categoryId: '',
     date: new Date().toISOString().split('T')[0],
     note: '',
-    paymentMethod: 'cash' as 'cash' | 'card' | 'upi' | 'bank',
-    type: 'expense' as 'expense' | 'income',
+    paymentMethod: 'cash' as PaymentMethod,
+    type: 'expense' as TransactionType,
     receiptImage: '',
-    mood: undefined as typeof MOODS[number]['id'] | undefined,
+    mood: undefined as 'happy' | 'neutral' | 'regret' | 'excited' | 'stressed' | undefined,
     tags: '',
   });
 
   useEffect(() => {
-    if (editExpenseId) {
-      const exp = expenses.find(e => e.id === editExpenseId);
-      if (exp) {
-        setFormData({
-          amount: (exp.amount / 100).toString(),
-          categoryId: exp.categoryId,
-          date: new Date(exp.date).toISOString().split('T')[0],
-          note: exp.note || '',
-          paymentMethod: exp.paymentMethod as any,
-          type: exp.type,
-          receiptImage: exp.receiptImage || '',
-          mood: exp.mood,
-          tags: exp.tags || '',
-        });
-      }
-    }
+    if (!editExpenseId) return;
+
+    const expense = expenses.find((item) => item.id === editExpenseId);
+    if (!expense) return;
+
+    setFormData({
+      amount: (expense.amount / 100).toString(),
+      categoryId: expense.categoryId,
+      date: new Date(expense.date).toISOString().split('T')[0],
+      note: expense.note || '',
+      paymentMethod: normalizePaymentMethod(expense.paymentMethod),
+      type: normalizeTransactionType(expense.type),
+      receiptImage: expense.receiptImage || '',
+      mood: expense.mood,
+      tags: expense.tags || '',
+    });
   }, [editExpenseId, expenses]);
 
-  const applyTemplate = (t: any) => {
-    setFormData({
-      ...formData,
-      amount: t.amount ? (t.amount / 100).toString() : formData.amount,
-      categoryId: t.categoryId || formData.categoryId,
-      note: t.note || formData.note,
-      paymentMethod: t.paymentMethod || formData.paymentMethod,
-    });
+  const applyTemplate = (template: any) => {
+    setFormData((current) => ({
+      ...current,
+      amount: template.amount ? (template.amount / 100).toString() : current.amount,
+      categoryId: template.categoryId || current.categoryId,
+      note: template.note || current.note,
+      paymentMethod: normalizePaymentMethod(template.paymentMethod || current.paymentMethod),
+    }));
     playSound('success');
-    addToast("Template applied!", "success");
+    addToast('Template applied.', 'success');
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.amount || !formData.categoryId) {
-      addToast("Please fill in amount and category", "error");
+  const amountSizeClass =
+    formData.amount.length > 10 ? 'text-4xl' : formData.amount.length > 7 ? 'text-5xl' : 'text-6xl sm:text-7xl';
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+
+    const amount = Number.parseFloat(formData.amount);
+    if (!Number.isFinite(amount) || amount <= 0 || !formData.categoryId) {
+      addToast('Add a valid amount and category.', 'error');
       return;
     }
 
     try {
       const data = {
-        amount: Math.round(parseFloat(formData.amount) * 100),
+        amount: Math.round(amount * 100),
         categoryId: formData.categoryId,
         date: new Date(formData.date),
-        note: formData.note,
+        note: formData.note.trim(),
         paymentMethod: formData.paymentMethod,
         type: formData.type,
         isRecurring: false,
         receiptImage: formData.receiptImage,
         mood: formData.mood,
-        tags: formData.tags,
+        tags: formData.tags.trim(),
       };
 
       if (editExpenseId) {
         await updateExpense(editExpenseId, data);
-        addToast("Transaction updated!", "success");
+        addToast('Transaction updated.', 'success');
       } else {
         await addExpense(data);
-        addToast("Transaction saved!", "success");
-        triggerConfetti();
+        addToast('Transaction saved.', 'success');
+
         if (isTemplateSaving) {
           await addTemplate({
-            name: formData.note || 'New Template',
+            name: formData.note.trim() || 'Saved transaction',
             amount: data.amount,
             categoryId: data.categoryId,
             note: data.note,
@@ -119,245 +174,251 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({ onClose, editExpenseId
           });
         }
       }
+
       playSound('add');
       onClose();
-    } catch (error) {
-      console.error("Save error:", error);
-      addToast("Failed to save transaction", "error");
+    } catch {
+      addToast('Failed to save transaction.', 'error');
     }
   };
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-xl flex items-center justify-center z-[150] p-4 sm:p-6 overflow-y-auto">
-      <motion.div 
-        variants={modalVariants}
-        initial="hidden"
-        animate="visible"
-        exit="exit"
-        className="glass w-full max-w-4xl min-h-[80vh] rounded-[40px] overflow-hidden shadow-[0_0_100px_rgba(0,0,0,0.5)] flex flex-col md:flex-row relative"
+    <motion.div
+      className="fixed inset-0 z-[150] flex items-end justify-center bg-slate-950/50 backdrop-blur-sm md:items-stretch md:justify-end"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.18 }}
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <motion.aside
+        initial={isDesktop ? { x: '100%' } : { y: '100%' }}
+        animate={{ x: 0, y: 0 }}
+        exit={isDesktop ? { x: '100%' } : { y: '100%' }}
+        transition={{ duration: 0.24, ease: 'easeOut' }}
+        className="flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-[28px] border border-[var(--border-color)] bg-[var(--surface-elevated)] shadow-2xl md:h-full md:max-h-none md:max-w-[520px] md:rounded-none md:border-y-0 md:border-r-0"
       >
-        {/* Decorative Background Element */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-primary-start/10 blur-[100px] rounded-full -mr-32 -mt-32" />
-        
-        {/* Left Sidebar of Modal: Context & Tips */}
-        <div className="md:w-1/3 bg-gradient-to-br from-primary-start/20 to-primary-end/20 p-10 flex flex-col border-r border-white/5 relative z-10">
-          <div className="space-y-8 flex-1">
-            <div>
-               <h2 className="text-4xl font-black tracking-tight text-white mb-2">{editExpenseId ? 'Update' : 'New'}</h2>
-               <div className="h-1.5 w-16 bg-gradient-to-r from-primary-start to-primary-end rounded-full" />
-            </div>
-
-            {!editExpenseId && templates.length > 0 && (
-              <div className="space-y-4">
-                <p className="text-white/40 text-[10px] font-black uppercase tracking-widest">Recent Templates</p>
-                <div className="grid grid-cols-1 gap-2">
-                  {templates.slice(0, 4).map(t => (
-                    <button 
-                      key={t.id} 
-                      onClick={() => applyTemplate(t)}
-                      className="px-4 py-3 bg-white/5 hover:bg-white/10 rounded-2xl text-left text-xs font-bold transition-all border border-white/5 flex items-center justify-between group"
-                    >
-                      <span>{t.name}</span>
-                      <Plus size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div className="space-y-4">
-               <p className="text-white/40 text-[10px] font-black uppercase tracking-widest">Transaction Mood</p>
-               <div className="grid grid-cols-5 gap-2">
-                  {MOODS.map(m => (
-                    <button
-                      key={m.id}
-                      onClick={() => setFormData({ ...formData, mood: m.id })}
-                      className={`text-3xl p-3 rounded-2xl transition-all ${formData.mood === m.id ? 'bg-white/10 scale-110 shadow-lg border border-white/10' : 'opacity-30 hover:opacity-100 hover:bg-white/5'}`}
-                      title={m.label}
-                    >
-                      {m.emoji}
-                    </button>
-                  ))}
-               </div>
-            </div>
+        <div className="flex items-start justify-between border-b border-[var(--border-color)] px-6 py-5">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+              {editExpenseId ? 'Edit transaction' : 'New transaction'}
+            </p>
+            <h2 className="mt-1 text-2xl font-semibold tracking-tight">
+              {editExpenseId ? 'Update details' : 'Record money movement'}
+            </h2>
           </div>
-
-          <div className="mt-10 p-6 bg-white/5 rounded-3xl border border-white/5">
-             <div className="flex items-center gap-3 text-primary-start mb-2">
-                <Sparkles size={18} />
-                <span className="text-xs font-black uppercase tracking-widest">Pro Tip</span>
-             </div>
-             <p className="text-sm text-gray-400 font-medium leading-relaxed">
-                Add descriptive notes and tags to help our AI Coach give you better financial insights!
-             </p>
-          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-full p-2 text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-soft)] hover:text-[var(--text-primary)]"
+            aria-label="Close transaction form"
+          >
+            <X size={20} />
+          </button>
         </div>
 
-        {/* Right Side: Main Form */}
-        <div className="flex-1 p-10 md:p-14 overflow-y-auto no-scrollbar relative z-10">
-          <button 
-            onClick={onClose} 
-            className="absolute top-8 right-8 p-3 hover:bg-white/5 rounded-full transition-all text-gray-500 hover:text-white"
-          >
-            <X size={28} />
-          </button>
-
-          <form onSubmit={handleSubmit} className="space-y-10 max-w-2xl mx-auto">
-            {/* Type Toggle */}
-            <div className="flex p-1.5 bg-white/5 rounded-[24px] border border-white/5">
-              <button
-                type="button"
-                onClick={() => setFormData({ ...formData, type: 'expense' })}
-                className={`flex-1 py-4 rounded-[18px] text-sm font-black uppercase tracking-widest transition-all ${formData.type === 'expense' ? 'bg-gradient-to-r from-red-500 to-rose-600 text-white shadow-xl shadow-red-500/20' : 'text-gray-500'}`}
-              >
-                💸 Expense
-              </button>
-              <button
-                type="button"
-                onClick={() => setFormData({ ...formData, type: 'income' })}
-                className={`flex-1 py-4 rounded-[18px] text-sm font-black uppercase tracking-widest transition-all ${formData.type === 'income' ? 'bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-xl shadow-emerald-500/20' : 'text-gray-500'}`}
-              >
-                💰 Income
-              </button>
+        <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
+          <div className="min-h-0 flex-1 space-y-8 overflow-y-auto px-6 py-6">
+            <div className="rounded-full bg-[var(--surface-soft)] p-1">
+              <div className="grid grid-cols-2 gap-1">
+                {(['expense', 'income'] as TransactionType[]).map((type) => (
+                  <button
+                    key={type}
+                    type="button"
+                    onClick={() => setFormData((current) => ({ ...current, type }))}
+                    className={`rounded-full px-4 py-3 text-sm font-semibold transition-colors ${
+                      formData.type === type
+                        ? 'bg-[var(--surface-elevated)] text-[var(--text-primary)] shadow-sm'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {type === 'expense' ? 'Expense' : 'Income'}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {/* Amount Input */}
-            <div className="space-y-4">
-              <div className="relative group text-center">
-                <span className="absolute left-1/2 -translate-x-32 top-1/2 -translate-y-1/2 text-4xl font-black text-gray-600 group-focus-within:text-primary-start transition-colors">₹</span>
+            <section className="space-y-3">
+              <label className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                Amount
+              </label>
+              <div className="flex items-baseline gap-3 border-b border-[var(--border-color)] pb-4">
+                <span className="text-3xl font-semibold text-[var(--text-secondary)]">₹</span>
                 <input
                   type="number"
                   step="0.01"
                   required
                   autoFocus
-                  className="w-full bg-transparent text-center text-7xl font-black tabular-nums transition-all outline-none placeholder-white/5"
+                  inputMode="decimal"
+                  className={`metric-number min-w-0 flex-1 bg-transparent font-semibold tracking-tight text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] ${amountSizeClass}`}
                   placeholder="0.00"
                   value={formData.amount}
-                  onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
+                  onChange={(event) => setFormData((current) => ({ ...current, amount: event.target.value }))}
                 />
               </div>
-              <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-            </div>
+            </section>
 
-            {/* Category Chips */}
-            <div className="space-y-4">
-               <label className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] ml-1">Select Category</label>
-               <div className="flex gap-3 overflow-x-auto pb-4 no-scrollbar -mx-2 px-2">
-                  {dbCategories.map((cat) => (
+            {!editExpenseId && templates.length > 0 ? (
+              <section className="space-y-3">
+                <label className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                  Templates
+                </label>
+                <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+                  {templates.slice(0, 4).map((template) => (
                     <button
-                      key={cat.id}
+                      key={template.id}
                       type="button"
-                      onClick={() => setFormData({ ...formData, categoryId: cat.id })}
-                      className={`shrink-0 flex flex-col items-center gap-2 p-4 rounded-[24px] border-2 transition-all min-w-[100px] ${formData.categoryId === cat.id ? 'bg-primary-start/10 border-primary-start text-white' : 'bg-white/5 border-transparent text-gray-500 hover:border-white/10'}`}
+                      onClick={() => applyTemplate(template)}
+                      className="shrink-0 rounded-full border border-[var(--border-color)] px-4 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                     >
-                      <span className="text-3xl">{(CATEGORIES.find(c => c.name === cat.name)?.emoji) || '✨'}</span>
-                      <span className="text-[10px] font-black uppercase tracking-tighter">{cat.name}</span>
+                      {template.name}
                     </button>
                   ))}
-               </div>
-            </div>
+                </div>
+              </section>
+            ) : null}
 
-            {/* Date & Payment Method */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-               <div className="space-y-4">
-                  <label className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] ml-1">Transaction Date</label>
-                  <div className="flex gap-2">
-                     <input
-                        type="date"
-                        required
-                        className="flex-1 bg-white/5 border border-white/10 rounded-2xl px-6 py-4 font-bold text-sm outline-none focus:border-primary-start transition-all"
-                        value={formData.date}
-                        onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                     />
-                     <button type="button" onClick={() => setFormData({ ...formData, date: new Date().toISOString().split('T')[0] })} className="px-4 py-4 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase hover:bg-white/10 transition-all shrink-0">Today</button>
-                  </div>
-               </div>
+            <section className="space-y-3">
+              <label className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                Category
+              </label>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {dbCategories.map((category) => {
+                  const isSelected = formData.categoryId === category.id;
+                  return (
+                    <button
+                      key={category.id}
+                      type="button"
+                      onClick={() => setFormData((current) => ({ ...current, categoryId: category.id }))}
+                      className={`flex min-h-24 flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-sm font-semibold transition-colors ${
+                        isSelected
+                          ? 'border-[var(--brand)] bg-[var(--brand-muted)] text-[var(--brand)]'
+                          : 'border-[var(--border-color)] bg-[var(--surface-soft)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+                      }`}
+                    >
+                      {CATEGORY_ICONS[category.name] || <WalletCards size={20} />}
+                      <span>{category.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
 
-               <div className="space-y-4">
-                  <label className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] ml-1 text-center block">Payment Method</label>
-                  <div className="flex gap-2">
-                    {(['cash', 'card', 'upi', 'bank'] as const).map(method => (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <label className="space-y-2">
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                  Date
+                </span>
+                <input
+                  type="date"
+                  required
+                  className="input-field w-full rounded-2xl px-4 py-3 text-sm font-medium focus:focus-ring"
+                  value={formData.date}
+                  onChange={(event) => setFormData((current) => ({ ...current, date: event.target.value }))}
+                />
+              </label>
+
+              <div className="space-y-2">
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                  Payment
+                </span>
+                <div className="grid grid-cols-4 gap-2">
+                  {PAYMENT_METHODS.map((method) => {
+                    const isSelected = formData.paymentMethod === method.id;
+                    return (
                       <button
-                        key={method}
+                        key={method.id}
                         type="button"
-                        onClick={() => setFormData({ ...formData, paymentMethod: method })}
-                        className={`flex-1 py-4 rounded-2xl transition-all border flex items-center justify-center ${formData.paymentMethod === method ? 'bg-primary-start/20 border-primary-start text-primary-start scale-105 shadow-lg shadow-primary-start/10' : 'bg-white/5 border-white/10 text-gray-600 hover:text-gray-400'}`}
-                        title={method.toUpperCase()}
+                        onClick={() => setFormData((current) => ({ ...current, paymentMethod: method.id }))}
+                        className={`flex h-[46px] items-center justify-center rounded-2xl border transition-colors ${
+                          isSelected
+                            ? 'border-[var(--brand)] bg-[var(--brand-muted)] text-[var(--brand)]'
+                            : 'border-[var(--border-color)] bg-[var(--surface-soft)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                        }`}
+                        title={method.label}
                       >
-                        {method === 'cash' && '💵'}
-                        {method === 'card' && '💳'}
-                        {method === 'upi' && '📱'}
-                        {method === 'bank' && '🏦'}
+                        {method.icon}
                       </button>
-                    ))}
-                  </div>
-               </div>
-            </div>
-
-            {/* Note & Tags */}
-            <div className="grid grid-cols-1 gap-8">
-               <div className="space-y-4">
-                  <label className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] ml-1">Notes (Markdown Supported)</label>
-                  <textarea
-                    className="w-full bg-white/5 border border-white/10 rounded-[28px] px-8 py-6 font-medium transition-all focus:ring-4 focus:ring-primary-start/10 focus:border-primary-start h-28 resize-none outline-none"
-                    placeholder="What was this for? Use **bold** or *italic*..."
-                    value={formData.note}
-                    onChange={(e) => setFormData({ ...formData, note: e.target.value })}
-                  />
-               </div>
-
-               <div className="space-y-4">
-                  <label className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] ml-1">Tags</label>
-                  <div className="relative group">
-                    <Tag className="absolute left-6 top-1/2 -translate-y-1/2 text-gray-600 group-focus-within:text-primary-start transition-colors" size={20} />
-                    <input
-                      type="text"
-                      className="w-full bg-white/5 border border-white/10 rounded-2xl pl-16 pr-6 py-5 font-bold focus:border-primary-start outline-none transition-all"
-                      placeholder="trip, dinner, office..."
-                      value={formData.tags}
-                      onChange={(e) => setFormData({ ...formData, tags: e.target.value })}
-                    />
-                  </div>
-               </div>
-            </div>
-
-            {/* Receipt & Actions */}
-            <div className="flex flex-col sm:flex-row justify-between items-center gap-8 pt-8">
-              <div className="flex items-center gap-6">
-                 <div className="flex flex-col items-center gap-2">
-                    <ReceiptUploader 
-                        onUpload={(img) => setFormData({ ...formData, receiptImage: img })} 
-                        currentImage={formData.receiptImage} 
-                    />
-                    <span className="text-[10px] font-black uppercase text-gray-500">Camera</span>
-                 </div>
-                 
-                 {!editExpenseId && (
-                   <button 
-                     type="button"
-                     onClick={() => setIsTemplateSaving(!isTemplateSaving)}
-                     className={`flex flex-col items-center gap-2 transition-all ${isTemplateSaving ? 'text-primary-start' : 'text-gray-500 hover:text-white'}`}
-                   >
-                     <div className={`p-4 rounded-2xl border-2 transition-all ${isTemplateSaving ? 'bg-primary-start/10 border-primary-start' : 'bg-white/5 border-transparent'}`}>
-                        <Plus size={20} />
-                     </div>
-                     <span className="text-[10px] font-black uppercase">Template</span>
-                   </button>
-                 )}
-              </div>
-
-              <div className="flex gap-4 w-full sm:w-auto">
-                <button
-                  type="submit"
-                  className="flex-1 sm:px-12 py-6 bg-gradient-to-r from-primary-start via-primary-end to-indigo-600 text-white font-black text-lg rounded-[24px] transition-all hover:scale-[1.02] active:scale-[0.98] shadow-2xl shadow-primary-start/30 flex items-center justify-center gap-3 uppercase tracking-widest"
-                >
-                  {editExpenseId ? 'Confirm Update' : 'Save Transaction'} <Check size={24} />
-                </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
-          </form>
-        </div>
-      </motion.div>
-    </div>
+
+            <label className="space-y-2 block">
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                Notes
+              </span>
+              <textarea
+                className="input-field h-28 w-full resize-none rounded-2xl px-4 py-3 text-sm focus:focus-ring"
+                placeholder="What was this for?"
+                value={formData.note}
+                onChange={(event) => setFormData((current) => ({ ...current, note: event.target.value }))}
+              />
+            </label>
+
+            <label className="space-y-2 block">
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                Tags
+              </span>
+              <div className="relative">
+                <Tag className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" size={18} />
+                <input
+                  type="text"
+                  className="input-field w-full rounded-2xl py-3 pl-11 pr-4 text-sm focus:focus-ring"
+                  placeholder="trip, dinner, work"
+                  value={formData.tags}
+                  onChange={(event) => setFormData((current) => ({ ...current, tags: event.target.value }))}
+                />
+              </div>
+            </label>
+
+            <div className="flex items-center justify-between gap-4 rounded-2xl border border-[var(--border-color)] bg-[var(--surface-soft)] p-4">
+              <div className="flex items-center gap-3">
+                <div className="rounded-xl bg-[var(--brand-muted)] p-2 text-[var(--brand)]">
+                  <ReceiptText size={18} />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold">Receipt</p>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    {formData.receiptImage ? 'Image attached' : 'Attach an optional image'}
+                  </p>
+                </div>
+              </div>
+              <ReceiptUploader
+                onUpload={(image) => setFormData((current) => ({ ...current, receiptImage: image }))}
+                currentImage={formData.receiptImage}
+              />
+            </div>
+
+            {!editExpenseId ? (
+              <label className="flex items-center justify-between gap-4 rounded-2xl border border-[var(--border-color)] bg-[var(--surface-soft)] p-4">
+                <span>
+                  <span className="block text-sm font-semibold">Save as template</span>
+                  <span className="block text-xs text-[var(--text-secondary)]">Reuse this transaction later.</span>
+                </span>
+                <input
+                  type="checkbox"
+                  className="h-5 w-5 accent-[var(--brand)]"
+                  checked={isTemplateSaving}
+                  onChange={(event) => setIsTemplateSaving(event.target.checked)}
+                />
+              </label>
+            ) : null}
+          </div>
+
+          <div className="border-t border-[var(--border-color)] bg-[var(--surface-elevated)] p-5">
+            <button
+              type="submit"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--brand)] px-5 py-4 text-sm font-semibold text-white shadow-lg shadow-black/10 transition-transform duration-150 hover:scale-[1.01] active:scale-[0.99]"
+            >
+              {editExpenseId ? 'Save changes' : 'Save transaction'} <Check size={18} />
+            </button>
+          </div>
+        </form>
+      </motion.aside>
+    </motion.div>
   );
 };

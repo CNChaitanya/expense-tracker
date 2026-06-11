@@ -1,4 +1,4 @@
-# Feature Specification: ExpTracker Baseline
+# Feature Specification: Expenso Baseline
 
 **Feature Branch**: `001-baseline-spec`
 

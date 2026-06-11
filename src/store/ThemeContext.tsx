@@ -1,51 +1,52 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
-export type AppTheme = 'cosmic' | 'ocean' | 'sunset' | 'forest' | 'inferno';
+export type AppTheme = 'dark' | 'light';
 
 interface ThemeContextType {
   theme: AppTheme;
-  isAmoled: boolean;
   setTheme: (theme: AppTheme) => void;
-  toggleAmoled: () => void;
+  toggleTheme: () => void;
 }
 
+const THEME_STORAGE_KEY = 'expenso-theme';
+const LEGACY_THEME_STORAGE_KEY = 'exp-theme';
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setThemeState] = useState<AppTheme>(() => {
-    return (localStorage.getItem('exp-theme') as AppTheme) || 'cosmic';
-  });
+function readInitialTheme(): AppTheme {
+  const saved = localStorage.getItem(THEME_STORAGE_KEY);
+  if (saved === 'dark' || saved === 'light') return saved;
 
-  const [isAmoled, setIsAmoled] = useState(() => {
-    return localStorage.getItem('is_amoled') === 'true';
-  });
+  const legacy = localStorage.getItem(LEGACY_THEME_STORAGE_KEY);
+  if (legacy === 'light') return 'light';
+
+  return 'dark';
+}
+
+export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [theme, setTheme] = useState<AppTheme>(() => readInitialTheme());
 
   useEffect(() => {
     const root = window.document.documentElement;
-    root.setAttribute('data-theme', theme);
-    root.className = theme; // Also set class for easy CSS targeting
-    localStorage.setItem('exp-theme', theme);
+
+    root.dataset.theme = theme;
+    root.classList.toggle('dark', theme === 'dark');
+
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    localStorage.removeItem(LEGACY_THEME_STORAGE_KEY);
+    localStorage.removeItem('is_amoled');
   }, [theme]);
 
-  useEffect(() => {
-    const root = window.document.documentElement;
-    root.setAttribute('data-amoled', String(isAmoled));
-    localStorage.setItem('is_amoled', String(isAmoled));
-  }, [isAmoled]);
-
-  const setTheme = (newTheme: AppTheme) => {
-    setThemeState(newTheme);
-  };
-
-  const toggleAmoled = () => {
-    setIsAmoled(prev => !prev);
-  };
-
-  return (
-    <ThemeContext.Provider value={{ theme, isAmoled, setTheme, toggleAmoled }}>
-      {children}
-    </ThemeContext.Provider>
+  const value = useMemo(
+    () => ({
+      theme,
+      setTheme,
+      toggleTheme: () =>
+        setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark')),
+    }),
+    [theme]
   );
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };
 
 export const useAppTheme = () => {

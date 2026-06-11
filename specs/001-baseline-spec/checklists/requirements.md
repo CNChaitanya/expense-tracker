@@ -1,4 +1,4 @@
-# Specification Quality Checklist: ExpTracker Baseline
+# Specification Quality Checklist: Expenso Baseline
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: 2026-05-31
