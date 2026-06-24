@@ -89,7 +89,7 @@ export const BillSplitter: React.FC<{ onClose: () => void }> = ({ onClose }) => 
         <div className="md:w-80 bg-white/[0.02] p-8 border-r border-white/5 flex flex-col">
           <div className="flex items-center justify-between mb-8">
              <h2 className="text-xl font-black uppercase tracking-tight">Friends</h2>
-             <span className="bg-primary-start/20 text-primary-start px-2 py-1 rounded-lg text-[10px] font-black">{friends.length}</span>
+              <span className="bg-[var(--brand)]/20 text-[var(--brand)] px-2 py-1 rounded-lg text-[10px] font-black">{friends.length}</span>
           </div>
 
           <div className="space-y-4 mb-8">
@@ -97,12 +97,12 @@ export const BillSplitter: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                 <input 
                   type="text" 
                   placeholder="New friend name..."
-                  className="w-full bg-white/5 border border-white/10 rounded-xl pl-4 pr-10 py-3 text-xs font-bold focus:border-primary-start outline-none transition-all"
+                   className="w-full bg-white/5 border border-white/10 rounded-xl pl-4 pr-10 py-3 text-xs font-bold focus:border-[var(--brand)] outline-none transition-all"
                   value={newFriendName}
                   onChange={e => setNewFriendName(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && addFriend()}
                 />
-                <button onClick={addFriend} className="absolute right-2 top-1/2 -translate-y-1/2 text-primary-start hover:text-white p-1 bg-primary-start/10 rounded-lg transition-all">
+                <button onClick={addFriend} className="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--brand)] hover:text-white p-1 bg-[var(--brand)]/10 rounded-lg transition-all">
                    <Plus size={16} />
                 </button>
              </div>
@@ -110,7 +110,7 @@ export const BillSplitter: React.FC<{ onClose: () => void }> = ({ onClose }) => 
 
           <div className="flex-1 overflow-y-auto space-y-2 no-scrollbar pr-2">
              {friends.map(f => (
-                <div key={f.id} className={`flex items-center justify-between p-3 rounded-2xl border transition-all ${selectedFriends.includes(f.id) ? 'bg-primary-start/10 border-primary-start/30' : 'bg-white/5 border-transparent'}`}>
+                <div key={f.id} className={`flex items-center justify-between p-3 rounded-2xl border transition-all ${selectedFriends.includes(f.id) ? 'bg-[var(--brand)]/10 border-[var(--brand)]/30' : 'bg-white/5 border-transparent'}`}>
                    <div className="flex items-center gap-3 cursor-pointer flex-1" onClick={() => toggleFriendSelection(f.id)}>
                       <div className={`w-8 h-8 rounded-full ${f.color} flex items-center justify-center text-[10px] font-black text-white shadow-lg`}>{f.avatar}</div>
                       <span className="text-sm font-bold">{f.name}</span>
@@ -152,7 +152,7 @@ export const BillSplitter: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                                type="text" 
                                required 
                                placeholder="e.g. Goa Trip Dinner"
-                               className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 font-bold focus:border-primary-start outline-none"
+                                className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 font-bold focus:border-[var(--brand)] outline-none"
                                value={billName}
                                onChange={e => setBillName(e.target.value)}
                             />
@@ -163,7 +163,7 @@ export const BillSplitter: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                                type="number" 
                                required 
                                placeholder="0.00"
-                               className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 font-black text-2xl focus:border-primary-start outline-none"
+                                className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 font-black text-2xl focus:border-[var(--brand)] outline-none"
                                value={amount}
                                onChange={e => setAmount(e.target.value)}
                             />
@@ -173,7 +173,7 @@ export const BillSplitter: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                       <div className="space-y-4">
                          <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1">Included in Split ({totalSelected} people)</label>
                          <div className="flex flex-wrap gap-3">
-                            <div className="flex items-center gap-2 p-2 bg-primary-start text-white rounded-xl text-xs font-black shadow-lg shadow-primary-start/20">
+                             <div className="flex items-center gap-2 p-2 bg-gradient-to-r from-[var(--brand)] to-[#8b7aff] text-white rounded-xl text-xs font-black shadow-lg">
                                <div className="w-6 h-6 bg-white/20 rounded-lg flex items-center justify-center">Me</div>
                                <span>You</span>
                             </div>
@@ -195,7 +195,7 @@ export const BillSplitter: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                                  key={t}
                                  type="button"
                                  onClick={() => setSplitType(t)}
-                                 className={`flex-1 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${splitType === t ? 'bg-primary-start text-white shadow-lg' : 'text-gray-500 hover:text-white'}`}
+                                  className={`flex-1 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${splitType === t ? 'bg-[var(--brand)] text-white shadow-lg' : 'text-gray-500 hover:text-white'}`}
                                >
                                   {t}
                                </button>
@@ -206,7 +206,7 @@ export const BillSplitter: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                       <button 
                          type="submit" 
                          disabled={selectedFriends.length === 0 || !amount}
-                         className="w-full py-5 bg-gradient-to-r from-primary-start to-primary-end text-white font-black rounded-2xl shadow-xl shadow-primary-start/30 flex items-center justify-center gap-3 uppercase tracking-widest disabled:opacity-30 disabled:grayscale transition-all"
+                          className="w-full py-5 bg-gradient-to-r from-[var(--brand)] to-[#8b7aff] text-white font-black rounded-2xl shadow-xl flex items-center justify-center gap-3 uppercase tracking-widest disabled:opacity-30 disabled:grayscale transition-all hover:shadow-[var(--brand-glow)]"
                       >
                          <Scissors size={20} /> Generate Split
                       </button>
@@ -223,8 +223,8 @@ export const BillSplitter: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                   className="space-y-8"
                 >
                    <div className="text-center space-y-4">
-                      <div className="w-20 h-20 bg-primary-start/10 rounded-[24px] flex items-center justify-center mx-auto shadow-inner">
-                         <Landmark size={40} className="text-primary-start" />
+                       <div className="w-20 h-20 bg-[var(--brand)]/10 rounded-[24px] flex items-center justify-center mx-auto shadow-inner">
+                          <Landmark size={40} className="text-[var(--brand)]" />
                       </div>
                       <div>
                          <h2 className="text-3xl font-black text-gradient uppercase tracking-tight">{billName || 'Split Summary'}</h2>
@@ -233,7 +233,7 @@ export const BillSplitter: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                    </div>
 
                    <div className="space-y-3">
-                      <div className="flex items-center justify-between p-6 bg-primary-start text-white rounded-[32px] shadow-2xl shadow-primary-start/30">
+                       <div className="flex items-center justify-between p-6 bg-gradient-to-r from-[var(--brand)] to-[#8b7aff] text-white rounded-[32px] shadow-2xl">
                          <div className="flex items-center gap-4">
                             <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center font-black">Me</div>
                             <div>

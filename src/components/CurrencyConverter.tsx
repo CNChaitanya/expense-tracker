@@ -52,7 +52,7 @@ export const CurrencyConverter: React.FC = () => {
           >
             <div className="flex justify-between items-center mb-6">
                <h3 className="font-bold flex items-center gap-2">
-                  <Globe size={16} className="text-primary-start" /> FX Converter
+                   <Globe size={16} className="text-[var(--brand)]" /> FX Converter
                </h3>
                <button onClick={() => setIsOpen(false)} className="text-gray-500 hover:text-white"><X size={16} /></button>
             </div>
@@ -62,7 +62,7 @@ export const CurrencyConverter: React.FC = () => {
                   <label className="text-[10px] font-black text-gray-500 uppercase">Amount (INR)</label>
                   <input 
                     type="number" 
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 font-bold focus:border-primary-start outline-none"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 font-bold focus:border-[var(--brand)] outline-none"
                     value={amount}
                     onChange={e => setAmount(e.target.value)}
                   />
@@ -75,7 +75,7 @@ export const CurrencyConverter: React.FC = () => {
                <div className="space-y-1">
                   <div className="flex justify-between">
                      <label className="text-[10px] font-black text-gray-500 uppercase">Target Currency</label>
-                     {loading && <RefreshCw size={10} className="animate-spin text-primary-start" />}
+                     {loading && <RefreshCw size={10} className="animate-spin text-[var(--brand)]" />}
                   </div>
                   <div className="flex gap-2">
                      <select 
@@ -97,7 +97,7 @@ export const CurrencyConverter: React.FC = () => {
 
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className={`p-4 rounded-2xl shadow-xl transition-all hover:scale-110 active:scale-95 flex items-center justify-center ${isOpen ? 'bg-primary-start text-white' : 'glass text-gray-400 hover:text-white'}`}
+        className={`p-4 rounded-2xl shadow-xl transition-all hover:scale-110 active:scale-95 flex items-center justify-center ${isOpen ? 'bg-[var(--brand)] text-white' : 'glass text-gray-400 hover:text-white'}`}
       >
         <Globe size={24} />
       </button>

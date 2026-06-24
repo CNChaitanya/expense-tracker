@@ -31,7 +31,7 @@ export const ThemeSelector: React.FC = () => {
             key={item.id}
             type="button"
             onClick={() => setTheme(item.id)}
-            className={`surface-card flex items-center justify-between rounded-2xl p-4 text-left transition-colors ${
+            className={`glass-card flex items-center justify-between rounded-2xl p-4 text-left transition-colors ${
               isActive ? 'border-[var(--brand)] bg-[var(--brand-muted)]' : 'hover:border-[var(--border-strong)]'
             }`}
           >

@@ -25,7 +25,7 @@ export const GlobalSearch: React.FC<{ onClose: () => void; onNavigate: (page: st
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[200] flex justify-center items-start pt-[20vh] p-4" onClick={onClose}>
       <div 
-        className="glass dark:glass-dark w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden animate-in slide-in-from-top-4 duration-300"
+        className="glass-card w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden"
         onClick={e => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 p-4 border-b border-gray-200 dark:border-gray-800">
@@ -54,7 +54,7 @@ export const GlobalSearch: React.FC<{ onClose: () => void; onNavigate: (page: st
                     className="w-full flex items-center justify-between p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-left group"
                   >
                     <div className="flex flex-col">
-                      <span className="font-semibold group-hover:text-accent transition-colors">
+                      <span className="font-semibold group-hover:text-[var(--brand)] transition-colors">
                         {expense.note || getCategoryName(expense.categoryId)}
                       </span>
                       <div className="flex items-center gap-3 text-xs text-gray-500 mt-1">

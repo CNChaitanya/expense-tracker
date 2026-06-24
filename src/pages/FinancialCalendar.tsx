@@ -71,7 +71,7 @@ export const FinancialCalendar: React.FC = () => {
          </div>
          <div className="glass p-6 rounded-3xl border border-white/5">
             <p className="text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1">Activity</p>
-            <p className="text-xl font-bold text-primary-start">{days.filter(d => getDayExpenses(d).length > 0).length} Days with transactions</p>
+            <p className="text-xl font-bold text-[var(--brand)]">{days.filter(d => getDayExpenses(d).length > 0).length} Days with transactions</p>
          </div>
       </div>
 
@@ -112,7 +112,7 @@ export const FinancialCalendar: React.FC = () => {
                             {e.note || categories.find(c => c.id === e.categoryId)?.name}
                          </p>
                       ))}
-                      {dayExpenses.length > 2 && <p className="text-[8px] font-black text-primary-start uppercase">+{dayExpenses.length - 2} more</p>}
+                      {dayExpenses.length > 2 && <p className="text-[8px] font-black text-[var(--brand)] uppercase">+{dayExpenses.length - 2} more</p>}
                    </div>
                 </div>
               </div>

@@ -53,7 +53,7 @@ export const VoiceInput: React.FC<VoiceInputProps> = ({ onTranscript }) => {
       <button
         type="button"
         onClick={isListening ? () => {} : startListening}
-        className={`p-4 rounded-full transition-all ${isListening ? 'bg-red-500 animate-pulse' : 'bg-white/5 text-gray-500 hover:text-primary-start hover:bg-white/10'}`}
+        className={`p-4 rounded-full transition-all ${isListening ? 'bg-red-500 animate-pulse' : 'bg-white/5 text-gray-500 hover:text-[var(--brand)] hover:bg-white/10'}`}
       >
         {isListening ? <MicOff size={20} /> : <Mic size={20} />}
       </button>

@@ -55,7 +55,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.22, ease: 'easeOut' }}
-        className="surface-card max-w-md w-full p-8 sm:p-10 rounded-[28px] relative overflow-hidden text-center space-y-8"
+        className="glass-card max-w-md w-full p-8 sm:p-10 relative overflow-hidden text-center space-y-8"
       >
         <div className="space-y-4">
            <div className="text-6xl mb-4">{step.icon}</div>
@@ -64,19 +64,19 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
         </div>
 
         <div className="flex flex-col gap-4">
-           <button 
+           <button
              onClick={handleNext}
              className="w-full py-4 bg-[var(--brand)] text-white font-semibold rounded-2xl flex items-center justify-center gap-3 text-sm transition-colors hover:bg-[var(--brand-strong)]"
            >
-              {currentStep === STEPS.length - 1 ? 'Get Started' : 'Next Step'} 
+              {currentStep === STEPS.length - 1 ? 'Get Started' : 'Next Step'}
               {currentStep === STEPS.length - 1 ? <Check size={20} /> : <ChevronRight size={20} />}
            </button>
-           
+
            <div className="flex justify-center gap-2">
               {STEPS.map((_, i) => (
-                 <div 
-                   key={i} 
-                   className={`h-1.5 rounded-full transition-all duration-200 ${i === currentStep ? 'w-8 bg-primary-start' : 'w-2 bg-[var(--surface-soft)]'}`} 
+                 <div
+                   key={i}
+                   className={`h-1.5 rounded-full transition-all duration-200 ${i === currentStep ? 'w-8 bg-[var(--brand)]' : 'w-2 bg-[var(--surface-soft)]'}`}
                  />
               ))}
            </div>

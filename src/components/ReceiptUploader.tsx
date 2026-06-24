@@ -33,7 +33,7 @@ export const ReceiptUploader: React.FC<ReceiptUploaderProps> = ({ onUpload, curr
       <button
         type="button"
         onClick={() => fileInputRef.current?.click()}
-        className={`p-4 rounded-xl transition-all ${currentImage ? 'bg-accent text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-500 hover:text-accent'}`}
+        className={`p-4 rounded-xl transition-all ${currentImage ? 'bg-[var(--brand)] text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-500 hover:text-[var(--brand)]'}`}
       >
         <Camera size={24} />
       </button>

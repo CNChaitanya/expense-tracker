@@ -8,7 +8,7 @@ export const StreakCounter: React.FC = () => {
   if (streak === 0) return null;
 
   return (
-    <div className="glass dark:glass-dark px-4 py-2 rounded-xl flex items-center gap-2 text-orange-500 font-bold animate-in slide-in-from-right duration-500">
+    <div className="glass-card px-4 py-2 rounded-xl flex items-center gap-2 text-orange-500 font-bold">
       <Flame size={20} className="animate-pulse" fill="currentColor" />
       <span>{streak} Day Streak!</span>
     </div>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useExpenses } from '../hooks/useExpenses';
 import { useBudgets } from '../hooks/useBudgets';
-import { formatCurrency, calculatePercentage } from '../lib/currency';
+import { formatCurrencyCompact, calculatePercentage } from '../lib/currency';
 
 export const BudgetMonitor: React.FC = () => {
   const { expenses } = useExpenses();
@@ -13,48 +13,44 @@ export const BudgetMonitor: React.FC = () => {
       const spent = expenses
         .filter(e => e.categoryId === cat.id && e.type === 'expense')
         .reduce((sum, e) => sum + e.amount, 0);
-      
-      const percentage = calculatePercentage(spent, cat.budgetAmount);
-      
-      return {
-        ...cat,
-        spent,
-        percentage
-      };
+      return { ...cat, spent, percentage: calculatePercentage(spent, cat.budgetAmount) };
     });
 
   if (budgetStats.length === 0) return null;
 
   return (
-    <div className="glass dark:glass-dark p-6 rounded-3xl space-y-6">
-      <h2 className="text-xl font-bold">Budgets</h2>
-      <div className="space-y-6">
-        {budgetStats.map(stat => (
-          <div key={stat.id} className="space-y-2">
-            <div className="flex justify-between items-end">
-              <div>
-                <span className="font-bold">{stat.name}</span>
-                <span className="text-xs text-gray-500 ml-2">
-                  ₹{formatCurrency(stat.spent)} of ₹{formatCurrency(stat.budgetAmount)}
+    <div className="glass-card p-6 space-y-5">
+      <h2 className="text-lg font-semibold">Budgets</h2>
+      <div className="space-y-5">
+        {budgetStats.map(stat => {
+          const over = stat.percentage >= 100;
+          const warn = stat.percentage >= 80 && !over;
+          return (
+            <div key={stat.id} className="space-y-2.5">
+              <div className="flex justify-between items-center">
+                <span className="text-sm font-medium">{stat.name}</span>
+                <span className="text-xs text-[var(--text-muted)] font-medium">
+                  {formatCurrencyCompact(stat.spent)} / {formatCurrencyCompact(stat.budgetAmount)}
                 </span>
               </div>
-              <span className={`text-sm font-bold ${stat.percentage >= 80 ? 'text-red-500' : 'text-accent'}`}>
-                {Math.round(stat.percentage)}%
-              </span>
+              <div className="h-2 bg-[var(--surface-soft)] rounded-full overflow-hidden">
+                <div
+                  className={`h-full rounded-full transition-all duration-500 ${
+                    over ? 'bg-[var(--danger)]' : warn ? 'bg-[var(--warning)]' : 'bg-[var(--brand)]'
+                  }`}
+                  style={{ width: `${Math.min(stat.percentage, 100)}%` }}
+                />
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-xs font-medium text-[var(--text-muted)]">
+                  {Math.round(stat.percentage)}% used
+                </span>
+                {over && <span className="text-[10px] font-semibold text-[var(--danger)] uppercase tracking-wider">Exceeded</span>}
+                {warn && <span className="text-[10px] font-semibold text-[var(--warning)] uppercase tracking-wider">Limit near</span>}
+              </div>
             </div>
-            <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
-              <div 
-                className={`h-full transition-all duration-500 rounded-full ${stat.percentage >= 100 ? 'bg-red-600' : stat.percentage >= 80 ? 'bg-red-400' : 'bg-accent'}`}
-                style={{ width: `${Math.min(stat.percentage, 100)}%` }}
-              />
-            </div>
-            {stat.percentage >= 80 && (
-              <p className="text-[10px] text-red-500 font-medium">
-                {stat.percentage >= 100 ? 'Budget Exceeded!' : 'Approaching budget limit (80%+)'}
-              </p>
-            )}
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

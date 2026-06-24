@@ -69,13 +69,13 @@ export const SubscriptionTracker: React.FC = () => {
       <header className="flex justify-between items-center">
         <div>
           <h1 className="text-4xl font-black text-gradient flex items-center gap-3 uppercase">
-            Subscriptions <RefreshCw className="text-primary-start" />
+            Subscriptions <RefreshCw className="text-[var(--brand)]" />
           </h1>
           <p className="text-gray-500 font-medium">Keep track of your monthly & yearly recurring costs</p>
         </div>
-        <button 
+        <button
           onClick={() => setShowAdd(true)}
-          className="p-4 bg-primary-start hover:bg-primary-end text-white rounded-2xl shadow-lg transition-all"
+          className="p-4 bg-gradient-to-r from-[var(--brand)] to-[#8b7aff] text-white rounded-2xl shadow-lg transition-all hover:scale-105 active:scale-95"
         >
           <Plus size={24} />
         </button>
@@ -100,8 +100,8 @@ export const SubscriptionTracker: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {subs.map(sub => (
-          <motion.div 
-            key={sub.id} 
+          <motion.div
+            key={sub.id}
             layoutId={sub.id}
             className="glass p-6 rounded-[32px] space-y-4 border border-white/5 card-hover group relative overflow-hidden"
           >
@@ -111,7 +111,7 @@ export const SubscriptionTracker: React.FC = () => {
                   <Trash2 size={16} />
                </button>
             </div>
-            
+
             <div>
                <h3 className="text-xl font-bold">{sub.name}</h3>
                <p className="text-2xl font-black text-white/90 tabular-nums">₹{formatCurrency(sub.amount)}<span className="text-xs text-gray-500 font-bold uppercase ml-1">/{sub.interval.replace('ly', '')}</span></p>
@@ -119,7 +119,7 @@ export const SubscriptionTracker: React.FC = () => {
 
             <div className="pt-4 border-t border-white/5 flex justify-between items-center text-xs text-gray-500 font-bold uppercase tracking-widest">
                <span>Next: {new Date(sub.nextBilling).toLocaleDateString()}</span>
-               <div className="px-2 py-1 bg-white/5 rounded-lg text-primary-start">
+               <div className="px-2 py-1 bg-white/5 rounded-lg text-[var(--brand)]">
                   {sub.interval}
                </div>
             </div>
@@ -130,7 +130,7 @@ export const SubscriptionTracker: React.FC = () => {
       <AnimatePresence>
         {showAdd && (
           <div className="fixed inset-0 bg-black/60 backdrop-blur-md z-[200] flex items-center justify-center p-4">
-            <motion.div 
+            <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
@@ -144,11 +144,11 @@ export const SubscriptionTracker: React.FC = () => {
               <form onSubmit={handleAdd} className="space-y-4">
                 <div className="flex justify-between mb-4">
                    {SUBSCRIPTION_EMOJIS.map(e => (
-                      <button 
-                        key={e} 
-                        type="button" 
+                      <button
+                        key={e}
+                        type="button"
                         onClick={() => setNewSub({ ...newSub, emoji: e })}
-                        className={`text-2xl p-2 rounded-xl transition-all ${newSub.emoji === e ? 'bg-primary-start/20 scale-125' : 'opacity-40 hover:opacity-100'}`}
+                         className={`text-2xl p-2 rounded-xl transition-all ${newSub.emoji === e ? 'bg-[var(--brand)]/20 scale-125' : 'opacity-40 hover:opacity-100'}`}
                       >
                          {e}
                       </button>
@@ -156,31 +156,31 @@ export const SubscriptionTracker: React.FC = () => {
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1">Service Name</label>
-                  <input 
-                    type="text" 
-                    required 
-                    placeholder="e.g. Netflix" 
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 font-bold focus:border-primary-start outline-none transition-all"
-                    value={newSub.name}
-                    onChange={e => setNewSub({ ...newSub, name: e.target.value })}
-                  />
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1">Amount (₹)</label>
-                    <input 
-                      type="number" 
-                      required 
-                      placeholder="0.00" 
-                      className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 font-bold focus:border-primary-start outline-none transition-all"
-                      value={newSub.amount}
-                      onChange={e => setNewSub({ ...newSub, amount: e.target.value })}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1">Billing</label>
-                    <select 
-                      className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 font-bold focus:border-primary-start outline-none transition-all appearance-none"
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Netflix"
+                     className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 font-bold focus:border-[var(--brand)] outline-none transition-all"
+                     value={newSub.name}
+                     onChange={e => setNewSub({ ...newSub, name: e.target.value })}
+                   />
+                 </div>
+                 <div className="grid grid-cols-2 gap-4">
+                   <div className="space-y-2">
+                     <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1">Amount (₹)</label>
+                     <input
+                       type="number"
+                       required
+                       placeholder="0.00"
+                       className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 font-bold focus:border-[var(--brand)] outline-none transition-all"
+                       value={newSub.amount}
+                       onChange={e => setNewSub({ ...newSub, amount: e.target.value })}
+                     />
+                   </div>
+                   <div className="space-y-2">
+                     <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-1">Billing</label>
+                     <select
+                       className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 font-bold focus:border-[var(--brand)] outline-none transition-all appearance-none"
                       value={newSub.interval}
                       onChange={e => setNewSub({ ...newSub, interval: e.target.value as any })}
                     >
@@ -189,7 +189,7 @@ export const SubscriptionTracker: React.FC = () => {
                     </select>
                   </div>
                 </div>
-                <button type="submit" className="w-full py-5 bg-gradient-to-r from-primary-start to-primary-end text-white font-black rounded-2xl shadow-xl shadow-primary-start/20 mt-4 transition-all">
+                <button type="submit" className="w-full py-5 bg-gradient-to-r from-[var(--brand)] to-[#8b7aff] text-white font-black rounded-2xl shadow-xl mt-4 transition-all hover:shadow-[var(--brand-glow)]">
                   Add Subscription
                 </button>
               </form>

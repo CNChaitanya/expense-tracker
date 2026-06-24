@@ -67,18 +67,18 @@ export const BankImport: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       >
         <div className="flex justify-between items-center">
           <h2 className="text-2xl font-black flex items-center gap-3">
-            Bank Import <FileText className="text-primary-start" />
+            Bank Import <FileText className="text-[var(--brand)]" />
           </h2>
           <button onClick={onClose} className="p-2 hover:bg-white/5 rounded-full"><X size={24} /></button>
         </div>
 
         {step === 'input' ? (
           <div className="space-y-6">
-            <div className="p-4 bg-primary-start/5 border border-primary-start/10 rounded-2xl text-sm text-gray-400">
+            <div className="p-4 bg-[var(--brand-muted)] border border-[var(--brand)]/10 rounded-2xl text-sm text-gray-400">
                Paste your bank statement text or UPI message below. Our AI will automatically extract transactions.
             </div>
             <textarea 
-              className="w-full h-48 bg-white/5 border border-white/10 rounded-2xl px-6 py-4 font-medium focus:border-primary-start outline-none resize-none"
+              className="w-full h-48 bg-white/5 border border-white/10 rounded-2xl px-6 py-4 font-medium focus:border-[var(--brand)] outline-none resize-none"
               placeholder="Example: Your a/c no. XX1234 is debited for Rs. 500.00 on 31-05-26 by info Swiggy..."
               value={text}
               onChange={e => setText(e.target.value)}
@@ -86,7 +86,7 @@ export const BankImport: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             <button 
               onClick={handleParse}
               disabled={!text.trim()}
-              className="w-full py-5 bg-gradient-to-r from-primary-start to-primary-end text-white font-black rounded-2xl shadow-xl shadow-primary-start/20 flex items-center justify-center gap-2 disabled:opacity-50 transition-all"
+              className="w-full py-5 bg-gradient-to-r from-[var(--brand)] to-[#8b7aff] text-white font-black rounded-2xl shadow-xl flex items-center justify-center gap-2 disabled:opacity-50 transition-all hover:shadow-[var(--brand-glow)]"
             >
               <Sparkles size={18} /> Analyze Statement
             </button>

@@ -5,7 +5,6 @@ import { useExpenses } from '../hooks/useExpenses';
 export const TrendChart: React.FC = () => {
   const { expenses } = useExpenses();
 
-  // Group expenses by day for the current month
   const now = new Date();
   const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
   
@@ -14,54 +13,32 @@ export const TrendChart: React.FC = () => {
     const dayTotal = expenses
       .filter(e => {
         const d = new Date(e.date);
-        return d.getDate() === day && 
-               d.getMonth() === now.getMonth() && 
-               d.getFullYear() === now.getFullYear() &&
-               e.type === 'expense';
+        return d.getDate() === day && d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear() && e.type === 'expense';
       })
       .reduce((sum, e) => sum + e.amount, 0);
-
-    return {
-      day,
-      amount: dayTotal / 100,
-    };
+    return { day, amount: dayTotal / 100 };
   });
 
   return (
-    <div className="glass dark:glass-dark p-6 rounded-3xl h-[400px]">
-      <h2 className="text-xl font-bold mb-4">Daily Spending Trend</h2>
+    <div className="glass-card p-6 h-[400px]">
+      <h2 className="text-lg font-semibold mb-4">Daily Spending Trend</h2>
       <ResponsiveContainer width="100%" height="90%">
         <LineChart data={data}>
-          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.05)" />
-          <XAxis 
-            dataKey="day" 
-            axisLine={false} 
-            tickLine={false} 
-            tick={{ fill: 'rgba(255,255,255,0.4)', fontSize: 12, fontWeight: 600 }}
-          />
-          <YAxis 
-            axisLine={false} 
-            tickLine={false} 
-            tick={{ fill: 'rgba(255,255,255,0.4)', fontSize: 12, fontWeight: 600 }}
-            tickFormatter={(val) => `₹${val}`}
-          />
-          <Tooltip 
-            contentStyle={{ 
-              backgroundColor: 'rgba(3, 7, 18, 0.8)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color)" />
+          <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fill: 'var(--text-muted)', fontSize: 11, fontWeight: 500 }} />
+          <YAxis axisLine={false} tickLine={false} tick={{ fill: 'var(--text-muted)', fontSize: 11, fontWeight: 500 }} tickFormatter={(val) => `₹${val}`} />
+          <Tooltip
+            contentStyle={{
+              background: 'var(--surface-elevated)',
+              border: '1px solid var(--border-color)',
               borderRadius: '12px',
               backdropFilter: 'blur(10px)',
-              boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)'
+              boxShadow: 'var(--card-shadow)',
+              color: 'var(--text-primary)',
             }}
+            labelFormatter={(val) => `Day ${val}`}
           />
-          <Line 
-            type="monotone" 
-            dataKey="amount" 
-            stroke="var(--primary-start)" 
-            strokeWidth={4} 
-            dot={{ r: 0 }} 
-            activeDot={{ r: 6, strokeWidth: 0, fill: 'var(--primary-start)' }}
-          />
+          <Line type="monotone" dataKey="amount" stroke="var(--brand)" strokeWidth={3} dot={{ r: 0 }} activeDot={{ r: 5, strokeWidth: 0, fill: 'var(--brand)' }} />
         </LineChart>
       </ResponsiveContainer>
     </div>

@@ -62,7 +62,7 @@ export const Login: React.FC = () => {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.22, ease: 'easeOut' }}
-        className="surface-card relative z-10 w-full max-w-md space-y-9 rounded-[28px] p-8 sm:p-10"
+        className="glass-card relative z-10 w-full max-w-md space-y-9 p-8 sm:p-10"
       >
         <div className="text-center space-y-4">
            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-[var(--brand-muted)] text-[var(--brand)]">
@@ -109,7 +109,7 @@ export const Login: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-4">
                  <button onClick={() => setStep('email')} className="flex flex-col items-center gap-2 rounded-2xl border border-[var(--border-color)] bg-[var(--surface-soft)] p-4 transition-colors hover:border-[var(--border-strong)]">
-                    <Mail className="text-primary-start" />
+                     <Mail className="text-[var(--brand)]" />
                     <span className="text-xs font-bold">Email</span>
                  </button>
                  <button onClick={() => setStep('phone')} className="flex flex-col items-center gap-2 rounded-2xl border border-[var(--border-color)] bg-[var(--surface-soft)] p-4 transition-colors hover:border-[var(--border-strong)]">
@@ -243,7 +243,7 @@ export const Login: React.FC = () => {
               </div>
 
               <div className="text-center space-y-4">
-                 <button className="text-xs font-semibold text-primary-start hover:underline">Resend code in 0:59</button>
+                 <button className="text-xs font-semibold text-[var(--brand)] hover:underline">Resend code in 0:59</button>
                  <button onClick={() => setStep('phone')} className="block w-full text-center text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">Change phone number</button>
               </div>
             </motion.div>

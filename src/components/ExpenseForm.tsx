@@ -1,12 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import {
   Banknote,
+  BookOpen,
+  Briefcase,
+  Building2,
   Bus,
   Check,
   CircleDollarSign,
   CreditCard,
   Film,
   GraduationCap,
+  HandCoins,
   HeartPulse,
   Home,
   Landmark,
@@ -54,6 +58,11 @@ const CATEGORY_ICONS: Record<string, React.ReactNode> = {
   Health: <HeartPulse size={20} />,
   Education: <GraduationCap size={20} />,
   Other: <CircleDollarSign size={20} />,
+  Work: <Briefcase size={20} />,
+  Internship: <BookOpen size={20} />,
+  Passive: <HandCoins size={20} />,
+  Stock: <TrendingUp size={20} />,
+  Properties: <Building2 size={20} />,
 };
 
 function normalizePaymentMethod(value: unknown): PaymentMethod {
@@ -184,7 +193,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({ onClose, editExpenseId
 
   return (
     <motion.div
-      className="fixed inset-0 z-[150] flex items-end justify-center bg-slate-950/50 backdrop-blur-sm md:items-stretch md:justify-end"
+      className="fixed inset-0 z-[150] flex items-end justify-center bg-black/60 backdrop-blur-md md:items-stretch md:justify-end"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -198,14 +207,14 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({ onClose, editExpenseId
         animate={{ x: 0, y: 0 }}
         exit={isDesktop ? { x: '100%' } : { y: '100%' }}
         transition={{ duration: 0.24, ease: 'easeOut' }}
-        className="flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-[28px] border border-[var(--border-color)] bg-[var(--surface-elevated)] shadow-2xl md:h-full md:max-h-none md:max-w-[520px] md:rounded-none md:border-y-0 md:border-r-0"
+        className="flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-[28px] border border-[var(--border-subtle)] bg-[var(--surface-elevated)] shadow-2xl md:h-full md:max-h-none md:max-w-[520px] md:rounded-none md:border-y-0 md:border-r-0"
       >
-        <div className="flex items-start justify-between border-b border-[var(--border-color)] px-6 py-5">
+        <div className="flex items-start justify-between border-b border-[var(--border-subtle)] px-6 py-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[var(--text-muted)]">
               {editExpenseId ? 'Edit transaction' : 'New transaction'}
             </p>
-            <h2 className="mt-1 text-2xl font-semibold tracking-tight">
+            <h2 className="mt-1.5 text-xl font-semibold tracking-tight">
               {editExpenseId ? 'Update details' : 'Record money movement'}
             </h2>
           </div>
@@ -409,10 +418,10 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({ onClose, editExpenseId
             ) : null}
           </div>
 
-          <div className="border-t border-[var(--border-color)] bg-[var(--surface-elevated)] p-5">
+          <div className="border-t border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-5">
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--brand)] px-5 py-4 text-sm font-semibold text-white shadow-lg shadow-black/10 transition-transform duration-150 hover:scale-[1.01] active:scale-[0.99]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--brand)] to-[#8b7aff] px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[var(--brand-glow)] transition-all duration-200 hover:shadow-xl active:scale-[0.98]"
             >
               {editExpenseId ? 'Save changes' : 'Save transaction'} <Check size={18} />
             </button>

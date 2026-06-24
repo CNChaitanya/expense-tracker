@@ -58,26 +58,26 @@ export const Settings: React.FC = () => {
   return (
     <div className="space-y-8 pb-24">
       <header>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Settings</h1>
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Settings</h1>
         <p className="text-sm text-[var(--text-secondary)]">Personalize your Expenso workspace and local data.</p>
       </header>
 
-      <div className="grid grid-cols-1 gap-8">
+      <div className="grid grid-cols-1 gap-6">
         {/* Visual Preferences */}
-        <section className="surface-card rounded-3xl p-6 sm:p-8 space-y-6">
-          <div className="flex items-center gap-3 text-primary-start">
-            <Palette size={24} />
-            <h2 className="text-xl font-semibold tracking-tight">Appearance</h2>
+        <section className="glass-card p-6 space-y-5">
+          <div className="flex items-center gap-3 text-[var(--brand)]">
+            <Palette size={20} />
+            <h2 className="text-lg font-semibold tracking-tight">Appearance</h2>
           </div>
           
           <ThemeSelector />
         </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <section className="surface-card rounded-3xl p-6 sm:p-8 space-y-6">
-            <div className="flex items-center gap-3 text-primary-start">
-              <Database size={24} />
-              <h2 className="text-xl font-semibold tracking-tight">Data</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <section className="glass-card p-6 space-y-5">
+            <div className="flex items-center gap-3 text-[var(--brand)]">
+              <Database size={20} />
+              <h2 className="text-lg font-semibold tracking-tight">Data</h2>
             </div>
             
             <div className="space-y-4">
@@ -88,7 +88,7 @@ export const Settings: React.FC = () => {
                 >
                    <div className="flex items-center gap-4">
                       <div className="p-3 bg-[var(--brand-muted)] rounded-xl">
-                         <FileText size={20} className="text-primary-start" />
+                          <FileText size={20} className="text-[var(--brand)]" />
                       </div>
                       <span className="text-sm font-semibold text-[var(--text-primary)]">Bank / UPI Import</span>
                    </div>
@@ -132,10 +132,10 @@ export const Settings: React.FC = () => {
             </div>
           </section>
 
-          <section className="surface-card rounded-3xl p-6 sm:p-8 space-y-6 flex flex-col">
-            <div className="flex items-center gap-3 text-primary-start">
-              <SettingsIcon size={24} />
-              <h2 className="text-xl font-semibold tracking-tight">System</h2>
+          <section className="glass-card p-6 space-y-5 flex flex-col">
+            <div className="flex items-center gap-3 text-[var(--brand)]">
+              <SettingsIcon size={20} />
+              <h2 className="text-lg font-semibold tracking-tight">System</h2>
             </div>
             
             <div className="space-y-6 flex-1 flex flex-col">

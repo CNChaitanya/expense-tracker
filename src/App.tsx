@@ -44,36 +44,36 @@ function Dashboard() {
   }, { spent: 0, income: 0 });
 
   return (
-    <div className="space-y-8">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="space-y-6">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-3">
-             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Overview</h1>
+             <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Overview</h1>
              <StreakCounter />
           </div>
           <p className="text-sm text-[var(--text-secondary)]">Track spending, budgets, and cash flow without the noise.</p>
         </div>
-        <div className="surface-card rounded-2xl px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-secondary)]">
+        <div className="glass-card rounded-xl px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-[var(--text-muted)]">
           {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
         </div>
       </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 space-y-6">
            <SmartInsights />
            <SummaryCards spent={totals.spent} income={totals.income} />
         </div>
-        <div className="space-y-8">
+        <div className="space-y-6">
            <FinancialHealthScore />
            <MonthlyReportCard />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div>
            <TrendChart />
         </div>
-        <div className="grid grid-cols-1 gap-8">
+        <div className="grid grid-cols-1 gap-6">
            <CategoryChart />
            <BudgetMonitor />
         </div>
@@ -83,9 +83,9 @@ function Dashboard() {
          <ExpenseHeatmap />
       </div>
 
-      <div className="flex justify-between items-center px-2">
-         <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
-            Recent Activity <ChevronRight className="text-primary-start" />
+      <div className="flex justify-between items-center px-1">
+         <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
+            Recent Activity <ChevronRight className="text-[var(--brand)]" size={18} />
          </h2>
       </div>
       <ExpenseList />
@@ -135,7 +135,7 @@ function AppContent() {
 
   if (error) {
     return (
-      <div className="flex h-screen items-center justify-center bg-[var(--bg-color)] p-8 text-center font-semibold text-red-500">
+      <div className="flex h-screen items-center justify-center bg-[var(--bg-color)] p-8 text-center font-semibold text-[var(--danger)]">
         Error initializing database: {error.message}
       </div>
     );
@@ -155,30 +155,30 @@ function AppContent() {
     switch (currentPage) {
       case 'dash': return <Dashboard />;
       case 'expenses': return (
-        <div className="space-y-8">
-           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-6">
+           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Transactions</h1>
+                <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Transactions</h1>
                 <p className="text-sm text-[var(--text-secondary)]">Search, edit, and understand every movement of money.</p>
               </div>
-              <div className="surface-card flex gap-1 rounded-2xl p-1">
-                 <button onClick={() => setCurrentPage('expenses')} className={`rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${currentPage === 'expenses' ? 'bg-[var(--brand)] text-white' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}>List</button>
-                 <button onClick={() => setCurrentPage('timeline')} className={`rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${(currentPage as string) === 'timeline' ? 'bg-[var(--brand)] text-white' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}>Timeline</button>
+              <div className="glass-card flex gap-1 rounded-xl p-1">
+                 <button onClick={() => setCurrentPage('expenses')} className={`rounded-lg px-4 py-2 text-[10px] font-semibold uppercase tracking-wider transition-colors ${currentPage === 'expenses' ? 'bg-[var(--brand)] text-white shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'}`}>List</button>
+                 <button onClick={() => setCurrentPage('timeline')} className={`rounded-lg px-4 py-2 text-[10px] font-semibold uppercase tracking-wider transition-colors ${(currentPage as string) === 'timeline' ? 'bg-[var(--brand)] text-white shadow-sm' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'}`}>Timeline</button>
               </div>
            </div>
-           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
               <div className="lg:col-span-3">
                  <ExpenseList onEdit={handleEditExpense} />
               </div>
-              <div className="space-y-6">
+              <div className="space-y-5">
                  <button 
                   onClick={() => setCurrentPage('splitter')}
-                  className="surface-card card-hover flex w-full flex-col items-center gap-4 rounded-3xl p-8 text-center"
+                  className="glass-card card-hover flex w-full flex-col items-center gap-4 rounded-2xl p-8 text-center"
                  >
-                    <div className="rounded-2xl bg-[var(--brand-muted)] p-4 text-[var(--brand)]">
-                       <Plus className="text-primary-start rotate-45" size={28} />
+                    <div className="rounded-xl bg-[var(--brand-muted)] p-4 text-[var(--brand)]">
+                       <Plus className="text-[var(--brand)] rotate-45" size={24} />
                     </div>
-                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-secondary)]">Bill Splitter</span>
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[var(--text-muted)]">Bill Splitter</span>
                  </button>
               </div>
            </div>
@@ -186,23 +186,23 @@ function AppContent() {
       );
       case 'timeline': return <TransactionTimeline />;
       case 'budgets': return (
-        <div className="space-y-8">
-           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-6">
+           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Financial Hub</h1>
+                <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Financial Hub</h1>
                 <p className="text-sm text-[var(--text-secondary)]">Budgets, recurring spend, and practical guidance.</p>
               </div>
               <div className="flex gap-2">
-                 <button onClick={() => setCurrentPage('subscriptions')} className="surface-card rounded-2xl px-5 py-3 text-xs font-semibold text-[var(--brand)] transition-colors hover:bg-[var(--brand-muted)]">Subscriptions</button>
-                 <button onClick={() => setCurrentPage('coach')} className="surface-card rounded-2xl px-5 py-3 text-xs font-semibold text-[var(--brand)] transition-colors hover:bg-[var(--brand-muted)]">Coach</button>
+                 <button onClick={() => setCurrentPage('subscriptions')} className="glass-card rounded-xl px-4 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--brand)] transition-colors hover:bg-[var(--brand-muted)]">Subscriptions</button>
+                 <button onClick={() => setCurrentPage('coach')} className="glass-card rounded-xl px-4 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--brand)] transition-colors hover:bg-[var(--brand-muted)]">Coach</button>
               </div>
            </div>
-           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              <div className="lg:col-span-2 space-y-8">
+           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2 space-y-6">
                  <BudgetMonitor />
                  <FinancialCalendar />
               </div>
-              <div className="space-y-8">
+              <div className="space-y-6">
                  <FinancialHealthScore />
                  <ExpenseHeatmap />
               </div>
@@ -241,20 +241,21 @@ function AppContent() {
 
       <CurrencyConverter />
 
+      {/* floating action buttons */}
       <div className="fixed bottom-6 right-5 z-40 flex flex-col gap-3 md:bottom-8 md:right-8">
          <button 
            onClick={() => setCurrentPage('timeline')}
-           className="surface-card card-hover rounded-2xl p-4 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+           className="glass-card rounded-xl p-3.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
            title="Timeline"
          >
-            <Clock size={24} />
+            <Clock size={20} />
          </button>
          <button 
            onClick={() => { setEditExpenseId(null); setShowForm(true); }}
-           className="rounded-full bg-[var(--brand)] p-5 text-white shadow-xl shadow-black/20 transition-transform duration-150 hover:scale-[1.03] active:scale-95"
+           className="rounded-xl bg-gradient-to-r from-[var(--brand)] to-[#8b7aff] p-4 text-white shadow-xl shadow-[var(--brand-glow)] transition-all duration-200 hover:shadow-2xl hover:scale-105 active:scale-95"
            aria-label="Add transaction"
          >
-           <Plus size={32} strokeWidth={2.5} className={`transition-transform duration-200 ${showForm ? 'rotate-45' : ''}`} />
+           <Plus size={24} strokeWidth={2.5} className={`transition-transform duration-200 ${showForm ? 'rotate-45' : ''}`} />
          </button>
       </div>
 

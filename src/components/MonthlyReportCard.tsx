@@ -17,21 +17,20 @@ export const MonthlyReportCard: React.FC = () => {
   let message: string;
   let color: string;
   
-  if (percentage <= 70) { grade = 'A+'; message = 'Crushing it! 🚀'; color = 'text-emerald-500'; }
-  else if (percentage <= 80) { grade = 'A'; message = 'Excellent! 🌟'; color = 'text-emerald-400'; }
-  else if (percentage <= 90) { grade = 'B'; message = 'Looking good! 👍'; color = 'text-blue-500'; }
-  else if (percentage <= 100) { grade = 'C'; message = 'Almost there! 💪'; color = 'text-yellow-500'; }
-  else if (percentage <= 110) { grade = 'D'; message = 'Uh oh! 🔥'; color = 'text-orange-500'; }
-  else { grade = 'F'; message = 'Emergency! 🚨'; color = 'text-red-500'; }
+  if (percentage <= 70) { grade = 'A+'; message = 'Crushing it!'; color = '#34d399'; }
+  else if (percentage <= 80) { grade = 'A'; message = 'Excellent!'; color = '#34d399'; }
+  else if (percentage <= 90) { grade = 'B'; message = 'Looking good!'; color = '#6a9eff'; }
+  else if (percentage <= 100) { grade = 'C'; message = 'Almost there!'; color = '#fbbf24'; }
+  else if (percentage <= 110) { grade = 'D'; message = 'Uh oh!'; color = '#f97316'; }
+  else { grade = 'F'; message = 'Emergency!'; color = '#f87171'; }
 
   return (
-    <div className="glass p-6 rounded-[32px] flex items-center justify-between border border-white/5 shadow-2xl relative overflow-hidden group">
-      <div className={`absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity`} />
+    <div className="glass-card p-5 flex items-center justify-between overflow-hidden relative group">
       <div className="relative z-10">
-        <h2 className="text-xl font-black uppercase tracking-tight mb-1">Financial Grade</h2>
-        <p className="text-gray-500 text-[10px] font-black uppercase tracking-widest">{message}</p>
+        <h2 className="text-lg font-semibold tracking-tight mb-0.5">Financial Grade</h2>
+        <p className="text-[11px] text-[var(--text-muted)] font-medium">{message}</p>
       </div>
-      <div className={`w-20 h-20 rounded-[24px] flex items-center justify-center text-4xl font-black shadow-2xl bg-[#030712]/40 backdrop-blur-xl border border-white/10 ${color} animate-in zoom-in duration-700 relative z-10`}>
+      <div className="w-16 h-16 rounded-xl flex items-center justify-center text-3xl font-bold shadow-lg" style={{ background: 'var(--surface-soft)', color, border: '1px solid var(--border-color)' }}>
         {grade}
       </div>
     </div>
